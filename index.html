@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moh. Iqbal Kharisma S — Software Engineer</title>
+  <meta name="description" content="Portofolio Moh. Iqbal Kharisma S — Software Engineer untuk Backend Golang/Python, Web Application, Solusi Data, dan Operasional IT." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='26'%3EMI%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts & Brand Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="selection:bg-indigo-500/30">
+
+  <!-- Skip to Content (A11y) -->
+  <a href="#main-content" data-i18n="skipLink" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:accent-bg focus:text-white focus:text-xs focus:font-semibold">
+    Lewati ke konten utama
+  </a>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav aria-label="Navigasi Utama" class="max-w-5xl mx-auto px-3 sm:px-4 py-2 rounded-full surface-glass flex items-center justify-between gap-2">
+      <a href="#hero" data-scroll-to="#hero" class="flex items-center gap-2.5 pl-1 shrink-0 rounded-full">
+        <span id="nav-initials" class="w-8 h-8 rounded-full accent-bg text-white flex items-center justify-center text-xs font-bold shadow-sm">MI</span>
+        <span id="nav-name" class="text-sm font-semibold tracking-tight hidden sm:inline">Iqbal Kharisma</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[var(--text-secondary)]">
+        <a href="#about" data-scroll-to="#about" data-i18n="navAbout" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Profil</a>
+        <a href="#experience" data-scroll-to="#experience" data-i18n="navExp" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Pengalaman</a>
+        <a href="#projek" data-scroll-to="#projek" data-i18n="navProjects" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Projek</a>
+        <a href="#skill" data-scroll-to="#skill" data-i18n="navSkills" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Skill</a>
+        <a href="#sertifikat" data-scroll-to="#sertifikat" data-i18n="navCerts" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Sertifikat</a>
+        <a href="#edukasi" data-scroll-to="#edukasi" data-i18n="navEdu" class="nav-link px-3 py-1.5 rounded-full hover:text-[var(--text-primary)] transition">Edukasi</a>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5">
+        <!-- Language Toggle ID / EN -->
+        <div role="group" aria-label="Pilih bahasa" class="inline-flex items-center p-0.5 rounded-full surface-elevated text-[11px] font-semibold">
+          <button id="lang-btn-id" type="button" onclick="setLanguage('id')" aria-pressed="true" class="px-2 py-1 rounded-full transition cursor-pointer">ID</button>
+          <button id="lang-btn-en" type="button" onclick="setLanguage('en')" aria-pressed="false" class="px-2 py-1 rounded-full transition cursor-pointer">EN</button>
+        </div>
+
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer" title="Ganti Tema Terang/Gelap" aria-label="Ganti tema terang atau gelap">
+          <i data-lucide="sun" id="icon-sun" class="w-4 h-4 hidden" aria-hidden="true"></i>
+          <i data-lucide="moon" id="icon-moon" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" onclick="openCmdK(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full surface-elevated text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer" aria-label="Buka pencarian cepat (Ctrl+K)">
+          <i data-lucide="search" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span class="font-mono-meta hidden lg:inline">⌘K</span>
+        </button>
+
+        <a href="#kontak" data-scroll-to="#kontak" data-i18n="navContact" class="px-3.5 py-1.5 rounded-full text-xs font-semibold accent-bg text-white hover:opacity-90 transition">
+          Hubungi
+        </a>
+
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full surface-elevated text-[var(--text-secondary)] cursor-pointer" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 p-3 rounded-2xl surface-glass space-y-1 text-sm">
+      <a href="#about" data-scroll-to="#about" data-i18n="navAbout" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Profil</a>
+      <a href="#experience" data-scroll-to="#experience" data-i18n="navExp" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Pengalaman</a>
+      <a href="#projek" data-scroll-to="#projek" data-i18n="navProjects" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Projek</a>
+      <a href="#skill" data-scroll-to="#skill" data-i18n="navSkills" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Skill</a>
+      <a href="#sertifikat" data-scroll-to="#sertifikat" data-i18n="navCerts" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Sertifikat</a>
+      <a href="#edukasi" data-scroll-to="#edukasi" data-i18n="navEdu" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-[var(--bg-elevated)] transition">Edukasi</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-[88vh] flex items-center justify-center pt-28 pb-16 px-4 overflow-hidden">
+    <div id="vanta-hero" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 text-center lg:text-left space-y-6">
+        <div class="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full surface-card text-xs text-[var(--text-secondary)]">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="hero-badge">Terbuka untuk Full-time · Software Engineer &amp; IT</span>
+        </div>
+
+        <h1 class="hero-stagger text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1]">
+          <span id="hero-headline-start">Software Engineer untuk</span>
+          <span id="hero-highlight-word" class="accent-text px-1">Backend, Web App,</span>
+          <span id="hero-headline-end">&amp; Sistem IT Produksi.</span>
+        </h1>
+
+        <p id="hero-subtitle" class="hero-stagger text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Lulusan Informatika UNJANI dengan pengalaman membangun API Golang di Ruangguru, aplikasi prediksi data Python di Distan Jabar, web Next.js/React, hingga menjaga operasional IT di 37 gerai ritel dan perhotelan.
+        </p>
+
+        <div class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <a href="#projek" data-scroll-to="#projek" class="px-6 py-3 rounded-full text-sm font-semibold accent-bg text-white shadow-lg hover:opacity-90 transition inline-flex items-center gap-2">
+            <span id="hero-primary-cta">Lihat Projek</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+
+          <button type="button" onclick="openCvModal(this)" class="px-5 py-3 rounded-full text-sm font-medium surface-card hover:border-[var(--border-strong)] transition inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="file-text" class="w-4 h-4 text-[var(--text-secondary)]" aria-hidden="true"></i>
+            <span data-i18n="cvBtn">Ringkasan CV</span>
+          </button>
+
+          <button type="button" onclick="copyEmail()" class="px-5 py-3 rounded-full text-sm font-medium surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+            <span id="hero-email-btn">iqbalkharisma02@gmail.com</span>
+          </button>
+        </div>
+
+        <!-- Social Media Bar -->
+        <div class="hero-stagger pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <span data-i18n="socialPrefix" class="text-xs text-[var(--text-muted)] mr-1">Tautan:</span>
+          <div id="hero-socials" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Portrait Frame -->
+      <div class="lg:col-span-4 flex justify-center lg:justify-end hero-stagger">
+        <div class="w-64 sm:w-72 lg:w-[300px] rounded-3xl surface-card p-2.5 shadow-2xl space-y-2.5">
+          <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
+            <img id="hero-photo" src="./img/profile-portrait.jpg" alt="Foto profil Moh. Iqbal Kharisma S" class="w-full h-full object-cover object-center" />
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="hero-photo-name" class="text-sm font-bold leading-tight truncate">Moh. Iqbal Kharisma S</div>
+              <div id="hero-photo-role" class="text-xs text-[var(--text-secondary)] truncate mt-0.5">Software Engineer · Jakarta &amp; Depok</div>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Available" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT (HRD-Priority Order: Profil -> Pengalaman -> Projek -> Skill -> Sertifikat -> Edukasi -> Organisasi -> Kontak) -->
+  <main id="main-content" class="max-w-5xl mx-auto px-4 space-y-24 pb-24">
+
+    <!-- ==================== 1. PROFIL / ABOUT ==================== -->
+    <section id="about" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="space-y-2">
+        <span id="about-eyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">01 · Profil</span>
+        <h2 id="about-title" class="text-2xl sm:text-4xl font-bold tracking-tight max-w-3xl">
+          Terbiasa bekerja dari level kode backend hingga troubleshooting langsung di lapangan.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 rounded-3xl surface-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div id="about-paragraphs" class="space-y-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed"></div>
+          <div id="about-stats" class="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-subtle)]"></div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl surface-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div data-i18n="locationLabel" class="text-xs text-[var(--text-muted)]">Domisili &amp; Waktu Lokal</div>
+              <div id="about-location" class="text-lg font-bold mt-0.5">Jakarta &amp; Depok, Indonesia</div>
+              <div id="live-clock" class="text-xs font-mono-meta text-[var(--text-secondary)] mt-1">--:-- WIB</div>
+            </div>
+            <div id="lottie-about" class="w-20 h-20 shrink-0" aria-hidden="true"></div>
+          </div>
+
+          <div id="about-principles" class="space-y-3.5 pt-4 border-t border-[var(--border-subtle)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PENGALAMAN KERJA ==================== -->
+    <section id="experience" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="space-y-2">
+        <span data-i18n="expEyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">02 · Pengalaman Kerja</span>
+        <h2 data-i18n="expTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">Rekam Jejak Profesional</h2>
+        <p data-i18n="expSubtitle" class="text-sm text-[var(--text-secondary)]">Pengalaman operasional IT, pengembangan sistem internal, backend engineering, dan data science.</p>
+      </div>
+
+      <div class="timeline-track pl-10 space-y-5">
+        <div class="timeline-line-bg" aria-hidden="true"></div>
+        <div id="exp-timeline-fill" class="timeline-line-fill" aria-hidden="true"></div>
+        <div id="experience-list" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROJEK & KARYA ==================== -->
+    <section id="projek" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span data-i18n="projEyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">03 · Projek</span>
+          <h2 data-i18n="projTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">Karya &amp; Sistem yang Dibangun</h2>
+          <p data-i18n="projSubtitle" class="text-sm text-[var(--text-secondary)]">Pilih projek untuk membaca detail masalah, solusi arsitektur, atau kunjungi web live-nya.</p>
+        </div>
+        <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori projek"></div>
+      </div>
+
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== 4. SKILL & KOMPETENSI ==================== -->
+    <section id="skill" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="space-y-2">
+        <span id="skill-eyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">04 · Skill</span>
+        <h2 id="skill-title" class="text-2xl sm:text-4xl font-bold tracking-tight">Keahlian Teknis &amp; Non-Teknis</h2>
+        <p id="skill-subtitle" class="text-sm text-[var(--text-secondary)] max-w-2xl"></p>
+      </div>
+
+      <div id="skill-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori skill"></div>
+      <div id="skill-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 5. SERTIFIKAT & PENCAPAIAN ==================== -->
+    <section id="sertifikat" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span data-i18n="certEyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">05 · Sertifikat</span>
+          <h2 data-i18n="certTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">Lisensi &amp; Sertifikat</h2>
+          <p data-i18n="certSubtitle" class="text-sm text-[var(--text-secondary)]">Klik sertifikat untuk melihat pratinjau dokumen asli dengan fitur perbesar.</p>
+        </div>
+        <div id="cert-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori sertifikat"></div>
+      </div>
+
+      <div id="certificate-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div id="cert-toggle-wrap" class="flex justify-center pt-1">
+        <button id="cert-toggle-btn" type="button" onclick="toggleShowAllCerts()" class="px-5 py-2.5 rounded-full text-xs font-semibold surface-card hover:border-[var(--border-strong)] transition cursor-pointer">
+          Tampilkan Semua (12 Sertifikat)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EDUKASI & ORGANISASI ==================== -->
+    <section id="edukasi" class="scroll-mt-28 space-y-7 gsap-reveal">
+      <div class="space-y-2">
+        <span data-i18n="eduEyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">06 · Edukasi</span>
+        <h2 data-i18n="eduTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">Pendidikan &amp; Organisasi</h2>
+        <p data-i18n="eduSubtitle" class="text-sm text-[var(--text-secondary)]">Latar belakang akademik S1 Informatika dan keterlibatan kepemimpinan organisasi.</p>
+      </div>
+
+      <div id="education-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="organization-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== KONTAK ==================== -->
+    <section id="kontak" class="scroll-mt-28 gsap-reveal">
+      <div class="rounded-3xl surface-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span data-i18n="contactEyebrow" class="px-3 py-1 rounded-full text-xs font-medium accent-soft-pill inline-block">Kontak</span>
+          <h2 data-i18n="contactTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">Tertarik berdiskusi atau menjadwalkan interview?</h2>
+          <p data-i18n="contactDesc" class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            Saya siap dihubungi untuk peluang posisi Software Engineer, Backend Developer, Fullstack Web, maupun IT Support/Officer melalui email, WhatsApp, atau formulir di samping.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" onclick="copyEmail()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold accent-bg text-white hover:opacity-90 transition inline-flex items-center gap-2 cursor-pointer">
+              <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-i18n="contactCopyEmail">Salin Email</span>
+            </button>
+            <div id="social-links" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="rounded-2xl surface-elevated p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="contact-name" data-i18n="contactNameLabel" class="block text-xs text-[var(--text-secondary)] mb-1.5">Nama Anda</label>
+                <input id="contact-name" name="name" type="text" required data-i18n-placeholder="contactNamePh" placeholder="cth. Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition" />
+              </div>
+              <div>
+                <label for="contact-email" data-i18n="contactEmailLabel" class="block text-xs text-[var(--text-secondary)] mb-1.5">Email</label>
+                <input id="contact-email" name="email" type="email" required data-i18n-placeholder="contactEmailPh" placeholder="budi@perusahaan.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition" />
+              </div>
+            </div>
+            <div>
+              <label for="contact-message" data-i18n="contactMsgLabel" class="block text-xs text-[var(--text-secondary)] mb-1.5">Pesan</label>
+              <textarea id="contact-message" name="message" rows="3" required data-i18n-placeholder="contactMsgPh" placeholder="Sampaikan detail peran, jadwal interview, atau kebutuhan proyek..." class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold accent-bg text-white hover:opacity-90 transition cursor-pointer inline-flex items-center justify-center gap-2">
+              <span data-i18n="contactSubmit">Kirim Pesan</span>
+              <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <div id="contact-success" class="hidden rounded-2xl surface-elevated p-6 text-center space-y-4" aria-live="polite">
+            <div id="lottie-success" class="w-20 h-20 mx-auto" aria-hidden="true"></div>
+            <h3 data-i18n="contactSuccessTitle" class="text-lg font-bold">Pesan Siap Diteruskan</h3>
+            <p data-i18n="contactSuccessDesc" class="text-xs sm:text-sm text-[var(--text-secondary)]">Untuk respons tercepat, klik salah satu jalur di bawah untuk mengirim pesan Anda langsung.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <a id="contact-open-mail" href="mailto:iqbalkharisma02@gmail.com" class="px-4 py-2 rounded-full text-xs font-semibold accent-bg text-white hover:opacity-90 transition inline-flex items-center gap-1.5">
+                <i data-lucide="mail" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span data-i18n="contactOpenMail">Buka Email</span>
+              </a>
+              <a id="contact-open-wa" href="https://wa.me/6283897056684" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-semibold surface-card hover:border-[var(--border-strong)] transition inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-whatsapp text-sm text-emerald-500" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+            <button type="button" onclick="resetContactForm()" data-i18n="contactReset" class="px-4 py-1.5 rounded-full text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">Kirim Pesan Lain</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[var(--border-subtle)] py-8 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+      <div>
+        <span id="footer-name" class="font-semibold text-[var(--text-primary)]">Moh. Iqbal Kharisma S</span> · Software Engineer
+      </div>
+      <div class="font-mono-meta">
+        © 2026 · Jakarta &amp; Depok, Indonesia
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL STUDI KASUS PROJEK ==================== -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('project-modal')">
+    <div id="project-modal-panel" class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl surface-card p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="pm-meta" class="text-xs font-mono-meta text-[var(--text-muted)]"></span>
+          <h3 id="pm-title" class="text-xl sm:text-2xl font-bold mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeModal('project-modal')" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="Tutup modal projek">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="pm-image-wrap" class="hidden rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+        <img id="pm-image" src="" alt="" class="w-full max-h-64 object-cover object-top" />
+      </div>
+
+      <p id="pm-summary" class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed"></p>
+
+      <div id="pm-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl surface-elevated space-y-1.5">
+          <div data-i18n="modalProblem" class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Masalah</div>
+          <p id="pm-problem" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-2xl surface-elevated space-y-1.5">
+          <div data-i18n="modalSolution" class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Solusi Teknis</div>
+          <p id="pm-solution" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div id="pm-stack" class="flex flex-wrap gap-2"></div>
+
+      <div class="flex flex-wrap gap-3 pt-2 border-t border-[var(--border-subtle)]">
+        <a id="pm-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold accent-bg text-white inline-flex items-center gap-2">
+          <span data-i18n="modalVisitLive">Kunjungi Website Live</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </a>
+        <button id="pm-demo-btn" type="button" onclick="requestProjectDemo()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold accent-bg text-white inline-flex items-center gap-2 cursor-pointer">
+          <span data-i18n="modalDiscuss">Diskusikan Projek Ini</span>
+          <i data-lucide="message-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </button>
+        <a id="pm-repo" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium surface-elevated inline-flex items-center gap-2">
+          <i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i>
+          <span data-i18n="modalLinkedin">Lihat di LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PRATINJAU SERTIFIKAT (FULL LIGHTBOX + GALERI) ==================== -->
+  <div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-5" onclick="if(event.target===this) closeModal('cert-modal')">
+    <div id="cert-modal-panel" class="w-full max-w-5xl h-[92vh] flex flex-col rounded-3xl surface-card p-4 sm:p-6 gap-3.5 overflow-hidden">
+      <!-- Header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="cm-category" class="px-2.5 py-0.5 rounded-full text-xs font-medium accent-soft-pill"></span>
+            <span id="cm-counter" class="font-mono-meta text-xs text-[var(--text-muted)]">1 / 12</span>
+            <span id="cm-date" class="text-xs text-[var(--text-muted)]"></span>
+          </div>
+          <h3 id="cm-title" class="text-base sm:text-xl font-bold mt-1.5 leading-snug"></h3>
+          <div class="text-xs text-[var(--text-secondary)] mt-0.5 flex flex-wrap items-center gap-x-2">
+            <span id="cm-issuer"></span>
+            <span id="cm-id" class="font-mono-meta text-[var(--text-muted)]"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="cm-open-raw" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-full surface-elevated text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] inline-flex items-center gap-1.5" title="Buka gambar asli ukuran penuh di tab baru">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-i18n="certOpenFull" class="hidden sm:inline">Buka Penuh</span>
+          </a>
+          <button type="button" onclick="zoomCert(0.25)" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer" title="Perbesar" aria-label="Perbesar gambar sertifikat">
+            <i data-lucide="zoom-in" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="zoomCert(-0.25)" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer" title="Perkecil" aria-label="Perkecil gambar sertifikat">
+            <i data-lucide="zoom-out" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="resetCertZoom()" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer" title="Reset Zoom" aria-label="Reset ukuran gambar sertifikat">
+            <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" onclick="closeModal('cert-modal')" class="p-2 rounded-full surface-elevated text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="Tutup modal sertifikat">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Large Lightbox Stage with Prev/Next -->
+      <div class="relative flex-1 min-h-0 flex items-center justify-center rounded-2xl surface-elevated overflow-hidden">
+        <button type="button" onclick="stepCert(-1)" class="absolute left-2 sm:left-3 z-10 w-10 h-10 rounded-full surface-glass flex items-center justify-center text-[var(--text-primary)] hover:scale-105 transition cursor-pointer shadow-lg" aria-label="Sertifikat sebelumnya">
+          <i data-lucide="chevron-left" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+
+        <div id="cm-image-box" class="w-full h-full overflow-auto p-3 sm:p-5 flex">
+          <img id="cm-image" src="" alt="" onclick="toggleCertFit()" class="m-auto rounded-xl max-h-full max-w-full object-contain transition-all duration-200 shadow-2xl cursor-zoom-in select-none" />
+        </div>
+
+        <button type="button" onclick="stepCert(1)" class="absolute right-2 sm:right-3 z-10 w-10 h-10 rounded-full surface-glass flex items-center justify-center text-[var(--text-primary)] hover:scale-105 transition cursor-pointer shadow-lg" aria-label="Sertifikat berikutnya">
+          <i data-lucide="chevron-right" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 shrink-0 text-xs">
+        <p id="cm-desc" class="text-[var(--text-secondary)] line-clamp-2 flex-1 min-w-[200px]"></p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="stepCert(-1)" class="px-3.5 py-2 rounded-full surface-elevated font-medium hover:text-[var(--text-primary)] cursor-pointer inline-flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-i18n="certPrev">Sebelumnya</span>
+          </button>
+          <button type="button" onclick="stepCert(1)" class="px-3.5 py-2 rounded-full surface-elevated font-medium hover:text-[var(--text-primary)] cursor-pointer inline-flex items-center gap-1">
+            <span data-i18n="certNext">Berikutnya</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </button>
+          <a id="cm-verify" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full font-semibold accent-bg text-white inline-flex items-center gap-1.5">
+            <span>LinkedIn</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CV RINGKAS ==================== -->
+  <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('cv-modal')">
+    <div id="cv-modal-panel" class="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-3xl surface-card p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 id="cv-modal-title" data-i18n="cvTitle" class="text-xl font-bold">Ringkasan Curriculum Vitae</h3>
+        <button type="button" onclick="closeModal('cv-modal')" class="p-2 rounded-full surface-elevated cursor-pointer" aria-label="Tutup ringkasan CV">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="cv-content" class="space-y-4 text-sm text-[var(--text-secondary)]"></div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--border-subtle)]">
+        <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-full text-xs font-semibold accent-bg text-white cursor-pointer inline-flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-i18n="cvPrint">Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE (⌘K / Ctrl+K) ==================== -->
+  <div id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Pencarian cepat portofolio" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-start justify-center pt-24 px-4" onclick="if(event.target===this) closeModal('cmdk-modal')">
+    <div id="cmdk-panel" class="w-full max-w-lg rounded-2xl surface-card overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-[var(--border-subtle)]">
+        <i data-lucide="search" class="w-4 h-4 text-[var(--text-muted)]" aria-hidden="true"></i>
+        <label for="cmdk-input" class="sr-only">Cari bagian atau perintah</label>
+        <input id="cmdk-input" type="text" data-i18n-placeholder="cmdPlaceholder" placeholder="Ketik bagian atau perintah (cth. Pengalaman, Projek, CV, Tema)..." class="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]" oninput="filterCmdK(this.value)" />
+        <button type="button" onclick="closeModal('cmdk-modal')" class="px-2 py-0.5 rounded-full surface-elevated text-xs font-mono-meta text-[var(--text-muted)] cursor-pointer">ESC</button>
+      </div>
+      <div id="cmdk-list" class="p-2 max-h-72 overflow-y-auto space-y-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full surface-glass text-xs font-medium shadow-xl border border-[var(--border-strong)]"></div>
+
+  <!-- ==================== LIBRARY SCRIPTS ==================== -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+
+  <script defer src="./data/portfolio.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

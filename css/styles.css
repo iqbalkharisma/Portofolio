@@ -1,0 +1,212 @@
+/* =========================================================
+   Design Tokens — Editorial Tech (Obsidian Dark & Alabaster Light)
+   Fokus: keterbacaan tinggi, kontras WCAG AA, aksesibilitas :focus-visible
+   ========================================================= */
+
+:root {
+  --bg-canvas: #09090b;
+  --bg-surface: rgba(17, 17, 21, 0.86);
+  --bg-surface-solid: #121216;
+  --bg-elevated: #18181d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent-primary: #6366f1;
+  --accent-secondary: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-border: rgba(99, 102, 241, 0.34);
+  --shadow-card: 0 20px 45px -26px rgba(0, 0, 0, 0.75);
+}
+
+html.light {
+  --bg-canvas: #fafafa;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border-subtle: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --accent-primary: #4f46e5;
+  --accent-secondary: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-border: rgba(79, 70, 229, 0.28);
+  --shadow-card: 0 18px 40px -24px rgba(9, 9, 11, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Focus Ring Aksesibel (web-design-guidelines) */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.font-mono-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll Progress */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 90;
+  background: var(--accent-primary);
+}
+
+/* Surfaces */
+.surface-glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.accent-text {
+  color: var(--accent-primary);
+}
+
+.accent-bg {
+  background-color: var(--accent-primary);
+}
+
+.accent-soft-pill {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+}
+
+/* Restrained Vanta Backdrop */
+#vanta-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+html.light #vanta-hero {
+  opacity: 0.16;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, transparent 10%, var(--bg-canvas) 86%),
+              linear-gradient(to bottom, transparent 58%, var(--bg-canvas) 100%);
+}
+
+/* Interactive Card Hover */
+.card-interactive {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+/* Timeline Track */
+.timeline-track {
+  position: relative;
+}
+
+.timeline-line-bg {
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: var(--border-subtle);
+}
+
+.timeline-line-fill {
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  width: 1.5px;
+  height: 0%;
+  background: var(--accent-primary);
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:hover {
+    transform: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print CV Styles */
+@media print {
+  header,
+  #vanta-hero,
+  .hero-vignette,
+  #scroll-progress,
+  #toast {
+    display: none !important;
+  }
+}
